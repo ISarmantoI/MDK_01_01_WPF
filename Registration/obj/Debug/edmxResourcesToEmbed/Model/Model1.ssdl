@@ -1,0 +1,375 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище LeasingSystemModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Clients">
+    <Key>
+      <PropertyRef Name="ClientID" />
+    </Key>
+    <Property Name="ClientID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="Address" Type="nvarchar" MaxLength="255" />
+    <Property Name="CreatedDate" Type="datetime2" Precision="7" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="UserID" Type="int" />
+  </EntityType>
+  <EntityType Name="ContractStatuses">
+    <Key>
+      <PropertyRef Name="StatusID" />
+    </Key>
+    <Property Name="StatusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StatusName" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Employees">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="EmployeeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Position" Type="nvarchar" MaxLength="100" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="HireDate" Type="date" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="UserID" Type="int" />
+  </EntityType>
+  <EntityType Name="LeasingContracts">
+    <Key>
+      <PropertyRef Name="ContractID" />
+    </Key>
+    <Property Name="ContractID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientID" Type="int" Nullable="false" />
+    <Property Name="EmployeeID" Type="int" Nullable="false" />
+    <Property Name="ObjectID" Type="int" Nullable="false" />
+    <Property Name="ContractDate" Type="date" Nullable="false" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="MonthlyPayment" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Currency" Type="nvarchar" MaxLength="3" />
+    <Property Name="ContractStatusID" Type="int" Nullable="false" />
+    <Property Name="Notes" Type="nvarchar(max)" />
+    <Property Name="CreatedDate" Type="datetime2" Precision="7" />
+  </EntityType>
+  <EntityType Name="LeasingObjects">
+    <Key>
+      <PropertyRef Name="ObjectID" />
+    </Key>
+    <Property Name="ObjectID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="500" />
+    <Property Name="PurchasePrice" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CurrentCondition" Type="nvarchar" MaxLength="200" />
+    <Property Name="ObjectTypeID" Type="int" Nullable="false" />
+    <Property Name="OwnerCompany" Type="nvarchar" MaxLength="200" />
+    <Property Name="CreatedDate" Type="datetime2" Precision="7" />
+  </EntityType>
+  <EntityType Name="Notifications">
+    <Key>
+      <PropertyRef Name="NotificationID" />
+    </Key>
+    <Property Name="NotificationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RecipientEmail" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Subject" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Body" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="SentDate" Type="datetime2" Precision="7" />
+    <Property Name="NotificationType" Type="nvarchar" MaxLength="50" />
+    <Property Name="RelatedContractID" Type="int" />
+    <Property Name="RelatedPaymentID" Type="int" />
+    <Property Name="IsSent" Type="bit" />
+  </EntityType>
+  <EntityType Name="ObjectTypes">
+    <Key>
+      <PropertyRef Name="TypeID" />
+    </Key>
+    <Property Name="TypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TypeName" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Payments">
+    <Key>
+      <PropertyRef Name="PaymentID" />
+    </Key>
+    <Property Name="PaymentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractID" Type="int" Nullable="false" />
+    <Property Name="PaymentDate" Type="date" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PaymentStatusID" Type="int" Nullable="false" />
+    <Property Name="DueDate" Type="date" Nullable="false" />
+    <Property Name="PaymentMethod" Type="nvarchar" MaxLength="50" />
+    <Property Name="Comment" Type="nvarchar" MaxLength="500" />
+    <Property Name="CreatedDate" Type="datetime2" Precision="7" />
+  </EntityType>
+  <EntityType Name="PaymentSchedules">
+    <Key>
+      <PropertyRef Name="ScheduleID" />
+    </Key>
+    <Property Name="ScheduleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractID" Type="int" Nullable="false" />
+    <Property Name="DueDate" Type="date" Nullable="false" />
+    <Property Name="ExpectedAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="IsPaid" Type="bit" />
+  </EntityType>
+  <EntityType Name="PaymentStatuses">
+    <Key>
+      <PropertyRef Name="StatusID" />
+    </Key>
+    <Property Name="StatusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StatusName" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="RoleID" />
+    </Key>
+    <Property Name="RoleID" Type="int" Nullable="false" />
+    <Property Name="RoleName" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="int" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="50" />
+    <Property Name="FirstName" Type="varchar" MaxLength="50" />
+    <Property Name="LastName" Type="varchar" MaxLength="50" />
+    <Property Name="MiddleName" Type="varchar" MaxLength="50" />
+    <Property Name="RoleID" Type="int" />
+    <Property Name="HashPassword" Type="varchar" MaxLength="64" />
+  </EntityType>
+  <Association Name="FK__LeasingCo__Clien__4D94879B">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="ClientID" />
+      </Principal>
+      <Dependent Role="LeasingContracts">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LeasingCo__Contr__5070F446">
+    <End Role="ContractStatuses" Type="Self.ContractStatuses" Multiplicity="1" />
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ContractStatuses">
+        <PropertyRef Name="StatusID" />
+      </Principal>
+      <Dependent Role="LeasingContracts">
+        <PropertyRef Name="ContractStatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LeasingCo__Emplo__4E88ABD4">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="EmployeeID" />
+      </Principal>
+      <Dependent Role="LeasingContracts">
+        <PropertyRef Name="EmployeeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LeasingCo__Objec__4F7CD00D">
+    <End Role="LeasingObjects" Type="Self.LeasingObjects" Multiplicity="1" />
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LeasingObjects">
+        <PropertyRef Name="ObjectID" />
+      </Principal>
+      <Dependent Role="LeasingContracts">
+        <PropertyRef Name="ObjectID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LeasingOb__Objec__48CFD27E">
+    <End Role="ObjectTypes" Type="Self.ObjectTypes" Multiplicity="1" />
+    <End Role="LeasingObjects" Type="Self.LeasingObjects" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ObjectTypes">
+        <PropertyRef Name="TypeID" />
+      </Principal>
+      <Dependent Role="LeasingObjects">
+        <PropertyRef Name="ObjectTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Notificat__Relat__5DCAEF64">
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="0..1" />
+    <End Role="Notifications" Type="Self.Notifications" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LeasingContracts">
+        <PropertyRef Name="ContractID" />
+      </Principal>
+      <Dependent Role="Notifications">
+        <PropertyRef Name="RelatedContractID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Notificat__Relat__5EBF139D">
+    <End Role="Payments" Type="Self.Payments" Multiplicity="0..1" />
+    <End Role="Notifications" Type="Self.Notifications" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Payments">
+        <PropertyRef Name="PaymentID" />
+      </Principal>
+      <Dependent Role="Notifications">
+        <PropertyRef Name="RelatedPaymentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Payments__Contra__5441852A">
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="1" />
+    <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LeasingContracts">
+        <PropertyRef Name="ContractID" />
+      </Principal>
+      <Dependent Role="Payments">
+        <PropertyRef Name="ContractID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Payments__Paymen__5535A963">
+    <End Role="PaymentStatuses" Type="Self.PaymentStatuses" Multiplicity="1" />
+    <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentStatuses">
+        <PropertyRef Name="StatusID" />
+      </Principal>
+      <Dependent Role="Payments">
+        <PropertyRef Name="PaymentStatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PaymentSc__Contr__59063A47">
+    <End Role="LeasingContracts" Type="Self.LeasingContracts" Multiplicity="1" />
+    <End Role="PaymentSchedules" Type="Self.PaymentSchedules" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LeasingContracts">
+        <PropertyRef Name="ContractID" />
+      </Principal>
+      <Dependent Role="PaymentSchedules">
+        <PropertyRef Name="ContractID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__RoleID__7A672E12">
+    <End Role="Roles" Type="Self.Roles" Multiplicity="0..1" />
+    <End Role="Users" Type="Self.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="RoleID" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Clients_Users">
+    <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+    <End Role="Clients" Type="Self.Clients" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserID" />
+      </Principal>
+      <Dependent Role="Clients">
+        <PropertyRef Name="UserID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Employees_Users">
+    <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+    <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserID" />
+      </Principal>
+      <Dependent Role="Employees">
+        <PropertyRef Name="UserID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище LeasingSystemModelContainer">
+    <EntitySet Name="Clients" EntityType="Self.Clients" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ContractStatuses" EntityType="Self.ContractStatuses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LeasingContracts" EntityType="Self.LeasingContracts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LeasingObjects" EntityType="Self.LeasingObjects" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ObjectTypes" EntityType="Self.ObjectTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Payments" EntityType="Self.Payments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentSchedules" EntityType="Self.PaymentSchedules" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentStatuses" EntityType="Self.PaymentStatuses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__LeasingCo__Clien__4D94879B" Association="Self.FK__LeasingCo__Clien__4D94879B">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LeasingCo__Contr__5070F446" Association="Self.FK__LeasingCo__Contr__5070F446">
+      <End Role="ContractStatuses" EntitySet="ContractStatuses" />
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LeasingCo__Emplo__4E88ABD4" Association="Self.FK__LeasingCo__Emplo__4E88ABD4">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LeasingCo__Objec__4F7CD00D" Association="Self.FK__LeasingCo__Objec__4F7CD00D">
+      <End Role="LeasingObjects" EntitySet="LeasingObjects" />
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LeasingOb__Objec__48CFD27E" Association="Self.FK__LeasingOb__Objec__48CFD27E">
+      <End Role="ObjectTypes" EntitySet="ObjectTypes" />
+      <End Role="LeasingObjects" EntitySet="LeasingObjects" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Notificat__Relat__5DCAEF64" Association="Self.FK__Notificat__Relat__5DCAEF64">
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+      <End Role="Notifications" EntitySet="Notifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Notificat__Relat__5EBF139D" Association="Self.FK__Notificat__Relat__5EBF139D">
+      <End Role="Payments" EntitySet="Payments" />
+      <End Role="Notifications" EntitySet="Notifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Payments__Contra__5441852A" Association="Self.FK__Payments__Contra__5441852A">
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+      <End Role="Payments" EntitySet="Payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Payments__Paymen__5535A963" Association="Self.FK__Payments__Paymen__5535A963">
+      <End Role="PaymentStatuses" EntitySet="PaymentStatuses" />
+      <End Role="Payments" EntitySet="Payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PaymentSc__Contr__59063A47" Association="Self.FK__PaymentSc__Contr__59063A47">
+      <End Role="LeasingContracts" EntitySet="LeasingContracts" />
+      <End Role="PaymentSchedules" EntitySet="PaymentSchedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__RoleID__7A672E12" Association="Self.FK__Users__RoleID__7A672E12">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Clients_Users" Association="Self.FK_Clients_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Clients" EntitySet="Clients" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Employees_Users" Association="Self.FK_Employees_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Employees" EntitySet="Employees" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
